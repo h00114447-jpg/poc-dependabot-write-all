@@ -1,0 +1,20 @@
+name: Build Branch (write-all)
+on:
+  push:
+    branches:
+      - 'dependabot/**'
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install dependencies (npm ci)
+        run: npm ci
+      - name: Create and push build branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git switch -c pr-releases/${{ github.ref_name }}
+          git push -u origin pr-releases/${{ github.ref_name }} --force
