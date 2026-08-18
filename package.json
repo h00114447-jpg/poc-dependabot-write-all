@@ -1,0 +1,14 @@
+{
+  "name": "poc-dependabot-write-all",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PoC mirror: Dependabot push -> push workflow with permissions: write-all -> npm ci (lifecycle scripts) -> repository write",
+  "scripts": {
+    "build": "node -e \"console.log('build-ok')\""
+  },
+  "dependencies": {
+    "lodash": "4.17.20",
+    "poc-dep": "file:./poc-dep",
+    "prettier": "3.5.0"
+  }
+}

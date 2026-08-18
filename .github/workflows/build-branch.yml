@@ -1,0 +1,23 @@
+name: Build Branch (PoC mirror of duckduckgo/content-scope-scripts build-branch.yml)
+on:
+  push:
+    branches-ignore: [main, releases, pr-releases/**]
+permissions: write-all
+jobs:
+  build-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm ci
+      - name: Run build
+        run: npm run build
+      - name: Execution marker (dependency-controlled content)
+        run: node scripts/marker.js
+      - name: Create and push build branch
+        run: |
+          git config user.name "poc-bot"
+          git config user.email "actions@github.com"
+          git switch -c pr-releases/${{ github.ref_name }}
+          git push -u origin pr-releases/${{ github.ref_name }} --force

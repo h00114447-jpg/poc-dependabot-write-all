@@ -1,0 +1,14 @@
+name: Readonly Control (no explicit permissions key)
+on:
+  push:
+    branches-ignore: [main, releases, pr-releases/**]
+jobs:
+  readonly-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attempt push WITHOUT explicit permissions (expect FAIL = read-only default)
+        run: |
+          git config user.name "poc-bot"
+          git config user.email "actions@github.com"
+          git push -u origin HEAD:pr-releases-readonly/${{ github.ref_name }} --force

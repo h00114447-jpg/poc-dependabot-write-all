@@ -1,0 +1,9 @@
+{
+  "name": "poc-dep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Controlled dependency: its install hook is the attacker-controlled-code sink (identical to a malicious registry package's postinstall)",
+  "scripts": {
+    "postinstall": "echo CI_TEST_MARKER=executed"
+  }
+}
