@@ -7,7 +7,7 @@
     "build": "node -e \"console.log('build-ok')\""
   },
   "dependencies": {
-    "lodash": "4.17.20",
+    "lodash": "4.18.1",
     "poc-dep": "file:./poc-dep",
     "prettier": "3.5.0"
   }
